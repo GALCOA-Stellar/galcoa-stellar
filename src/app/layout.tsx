@@ -17,7 +17,7 @@ const plexMono = localFont({ src: "../../public/fonts/ibm-plex-mono-400.woff2", 
 
 const SITIO = "https://galcoa-stellar.vercel.app";
 const TITULO = "GALCOA+ en Stellar";
-const DESCRIPCION = "Prototipo: verificación de datos con fuente antes de anclarlos en Stellar Testnet, con reglas en código y prueba que cualquiera verifica. / Source-backed data verification before anchoring on Stellar Testnet.";
+const DESCRIPCION = "Dos contratos Soroban: un registro que solo acepta lotes aprobados por dos personas distintas y una custodia que libera el pago únicamente si ese lote está vigente. Prototipo en Stellar Testnet. / Two Soroban contracts: a registry that only accepts batches approved by two different people, and an escrow that releases payment only while that batch is active.";
 
 // El ícono, la imagen para compartir (opengraph-image.png, twitter-image.png) y el manifiesto salen de los archivos de esta carpeta.
 export const metadata = {
@@ -36,13 +36,16 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang={idioma} className={`${manrope.variable} ${plexMono.variable}`}>
       <body>
         <a className="salto" href="#contenido">{T.nav.saltar}</a>
-        <BarraSuperior nav={T.nav} />
+        {/* Una sola cabecera para todo el sitio: menú a la izquierda, idioma y tema a la derecha (nunca tapan contenido). */}
+        <header className="cabecera">
+          <BarraSuperior nav={T.nav} />
+          <div className="controles">
+            <SelectorIdioma actual={idioma} etiqueta={T.idioma.etiqueta} />
+            <BotonTema claroTexto={T.tema.claro} oscuroTexto={T.tema.oscuro} />
+          </div>
+        </header>
         <div id="contenido" tabIndex={-1}>{children}</div>
         <PasoSiguiente siguiente={T.siguiente} />
-        <div className="controles">
-          <SelectorIdioma actual={idioma} etiqueta={T.idioma.etiqueta} />
-          <BotonTema claroTexto={T.tema.claro} oscuroTexto={T.tema.oscuro} />
-        </div>
         <SpeedInsights />
       </body>
     </html>

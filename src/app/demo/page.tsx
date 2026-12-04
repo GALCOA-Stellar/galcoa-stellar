@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { csvADocumentos } from "@/lib/dominio/csv";
 import { ConfirmacionComercio } from "../confirmacion-comercio";
-import { conectarBilletera, firmarAutorizacion, firmarMensaje, firmarTransaccion, type Via } from "@/lib/stellar/billetera";
+import { conectarBilletera, firmarAutorizacion, firmarMensaje, firmarTransaccion } from "@/lib/stellar/billetera";
 
 import { REGISTRO_ID as CONTRATO_REGISTRO, ESCROW_ID as CONTRATO_ESCROW } from "@/lib/config/contratos";
 import { LogoGalcoa } from "@/app/logos";
@@ -13,7 +13,6 @@ import { DetalleResultados, VistaPrevia } from "./vistas";
 export default function Pagina() {
   const [texto, setTexto] = useState(JSON.stringify(EJEMPLO, null, 2));
   const [cuenta, setCuenta] = useState("");
-  const [via, setVia] = useState<Via>("extension"); // cómo se conectó la billetera: extensión del navegador o celular
   const [yo, setYo] = useState<{ cuenta: string; identidad: string } | null>(null);
   const [demo, setDemo] = useState(false);
   const [xdr2, setXdr2] = useState("");
@@ -61,19 +60,17 @@ export default function Pagina() {
     setCargando("");
   }
 
-  async function conectar(como: Via = "extension") {
+  async function conectar() {
     setError("");
-    try {
-      setCuenta(await conectarBilletera(como));
-      setVia(como);
-    } catch (e) { setError(como === "celular" ? `No pude conectar Varial del celular. Abrí Varial, elegí Testnet y escaneá el código de nuevo. ${e instanceof Error ? e.message : ""}` : `No pude conectar Varial (¿está instalada y en Testnet?). También podés pegar tu cuenta. ${e instanceof Error ? e.message : ""}`); }
+    try { setCuenta(await conectarBilletera()); }
+    catch (e) { setError(`No pude conectar la billetera (¿está instalada y en Testnet?). También podés pegar tu cuenta. ${e instanceof Error ? e.message : ""}`); }
   }
 
   async function ingresar() {
     setError("");
     try {
       const d = await post("/api/sesion", { cuenta });
-      const firma = await firmarMensaje(via, d.mensaje, cuenta);
+      const firma = await firmarMensaje(d.mensaje, cuenta);
       const j = await post("/api/sesion", { acceso: { cuenta, mensaje: d.mensaje, marca: d.marca, firma } });
       setYo({ cuenta: j.cuenta, identidad: j.identidad });
       try { sessionStorage.setItem("galcoa-pase", j.pase); } catch { /* sin almacenamiento: el historial pedirá ingresar de nuevo */ }
@@ -90,7 +87,7 @@ export default function Pagina() {
   async function firmarConBilletera() {
     setError(""); setCargando("firmando");
     try {
-      const r = await firmarTransaccion(via, xdr2, cuenta);
+      const r = await firmarTransaccion(xdr2, cuenta);
       setXdr2(r.xdr); setFirmas2((x) => [...x, r.firmante]);
     } catch (e) { fallo(e); }
     setCargando("");
@@ -125,7 +122,7 @@ export default function Pagina() {
     try {
       const mia = paqueteC?.porFirmar.find((x) => x.cuenta === cuenta);
       if (!mia) throw new Error("Esta cuenta no es ninguna de las dos del registro: conectá la cuenta correcta en Varial.");
-      const firma = await firmarAutorizacion(via, mia.preimage, cuenta);
+      const firma = await firmarAutorizacion(mia.preimage, cuenta);
       setFirmasC((x) => [...x.filter((y) => y.cuenta !== cuenta), { cuenta, firma }]);
     } catch (e) { fallo(e); }
     setCargando("");
@@ -153,7 +150,7 @@ export default function Pagina() {
     setError("");
     try {
       const d = await pedirMensaje();
-      await sellarUnaFirma(d, await firmarMensaje(via, d.mensaje, cuenta));
+      await sellarUnaFirma(d, await firmarMensaje(d.mensaje, cuenta));
     } catch (e) { fallo(e); }
   }
 
@@ -248,8 +245,7 @@ export default function Pagina() {
               )}
               <details open={!demo}><summary>Firmar con mi billetera</summary>
                 <p><label>Mi cuenta: <input value={cuenta} onChange={(e) => setCuenta(e.target.value.trim())} placeholder="G…" size={50} spellCheck={false} /></label>{" "}
-                  <button type="button" className="sec" onClick={() => conectar("extension")} disabled={ocupado}>Conectar Varial (navegador)</button>{" "}
-                  <button type="button" className="sec" onClick={() => conectar("celular")} disabled={ocupado}>Conectar Varial del celular</button></p>
+                  <button type="button" className="sec" onClick={conectar} disabled={ocupado}>Conectar billetera de Stellar</button></p>
                 <p><button type="button" className="sec" onClick={firmarConBilletera} disabled={ocupado || !cuenta}>Firmar con Varial</button>
                   <span className="aviso"> Para la segunda persona, cambiá de cuenta en Varial y firmá de nuevo, o pasale el paquete.</span></p>
                 <details><summary>Paquete para firmar (se puede copiar y pasar a la otra persona)</summary>

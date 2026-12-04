@@ -2,7 +2,9 @@
 
 Spanish is the main language of this repository: [`README.md`](README.md).
 
-> **Status: Stellar Testnet prototype.** Focus: the delivery note confirmed by whoever receives it (WhatsApp link, no wallet), with verifiable proof. No validated customer or payment yet. No real money, no mainnet, no external audit.
+**A payment on Stellar that is released only once the delivery is verified.** GALCOA+ is two Soroban contracts: a **registry** that accepts a batch of delivery notes only if two different people approved it, each with their own wallet, and an **escrow** that releases the payment only while that batch is active in the registry. Before anything reaches the network, fixed rules check the data: AI proposes, it never decides.
+
+> **Status: Stellar Testnet prototype.** No real money, no mainnet, no external audit and no customers yet. Signing goes only through Stellar wallets (Stellar Wallets Kit) and stellar-cli.
 
 ## In 30 seconds
 When someone anchors data on Stellar, the network proves it **did not change**; it does not prove it is **correct**. GALCOA+ is a prototype that checks the data **before** it is anchored:

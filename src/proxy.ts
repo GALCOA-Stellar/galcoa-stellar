@@ -9,17 +9,16 @@ import { NextResponse, type NextRequest } from "next/server";
 export function proxy(request: NextRequest) {
   if (process.env.NODE_ENV !== "production") return NextResponse.next();
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
-  // Solo la demo conecta la billetera del celular (WalletConnect): ahí, y solo ahí, se permiten sus dominios.
-  const wc = request.nextUrl.pathname.startsWith("/demo");
-  const WC_RED = "wss://*.walletconnect.org wss://*.walletconnect.com https://*.walletconnect.org https://*.walletconnect.com https://*.reown.com https://*.web3modal.org";
+  // Solo la demo abre el selector del Stellar Wallets Kit, que muestra los íconos de las billeteras desde su sitio.
+  const kit = request.nextUrl.pathname.startsWith("/demo");
   const csp = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
     "style-src 'self' 'unsafe-inline'", // React usa estilos en línea; los scripts son lo que más importa cerrar
-    `img-src 'self' data: blob:${wc ? " https://*.walletconnect.com https://*.walletconnect.org https://*.reown.com https://*.web3modal.org" : ""}`,
-    `font-src 'self'${wc ? " https://fonts.reown.com" : ""}`,
-    `connect-src 'self'${wc ? ` ${WC_RED}` : ""}`,
-    wc ? "frame-src https://verify.walletconnect.org https://verify.walletconnect.com https://secure.walletconnect.org https://secure.walletconnect.com" : "frame-src 'none'",
+    `img-src 'self' data: blob:${kit ? " https://stellar.creit.tech" : ""}`,
+    "font-src 'self'",
+    "connect-src 'self'",
+    "frame-src 'none'",
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",

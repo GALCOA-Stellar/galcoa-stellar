@@ -23,7 +23,6 @@ const activa = (ruta: string, href: string) => (href === "/" ? ruta === "/" : ru
 
 export function BarraSuperior({ nav }: { nav: Textos["nav"] }) {
   const ruta = usePathname() ?? "/";
-  if (ruta === "/") return null; // la portada tiene su propio encabezado
   return (
     <nav className="barra-nav" aria-label={nav.menu}>
       {RUTAS.map((e) => (

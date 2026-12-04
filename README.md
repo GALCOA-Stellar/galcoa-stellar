@@ -2,7 +2,9 @@
 
 [English version](README.en.md)
 
-> **Estado: prototipo en Stellar Testnet.** Foco: el remito confirmado por quien lo recibe (enlace por WhatsApp, sin billetera), con prueba verificable. Todavía sin cliente validado ni pago. Sin dinero real, sin red principal, sin auditoría externa.
+**Un pago en Stellar que se libera solo cuando la entrega está verificada.** GALCOA+ son dos contratos Soroban: un **registro** que acepta un lote de remitos solo si lo aprobaron dos personas distintas, cada una con su billetera, y una **custodia** que libera el pago únicamente si ese lote sigue vigente en el registro. Antes de llegar a la red, reglas fijas revisan los datos: la IA propone, nunca decide.
+
+> **Estado: prototipo en Stellar Testnet.** Sin dinero real, sin red principal, sin auditoría externa y sin clientes todavía. La firma pasa solo por billeteras de Stellar (Stellar Wallets Kit) y stellar-cli.
 
 ## En 30 segundos
 Cuando alguien ancla un dato en Stellar, la red prueba que **no cambió**; no prueba que **sea correcto**. GALCOA+ es un prototipo que revisa el dato **antes** de anclarlo:
@@ -27,7 +29,7 @@ No prueba que la mercadería exista ni que un dato sea verdadero en el mundo: ve
 | Dos contratos Soroban en Testnet: un **registro** (exige tres firmas, una de ellas de un aprobador distinto de quien cargó) y una **custodia** de prueba que paga solo si el registro dice que el lote vale | Auditoría externa, dinero real o red principal |
 | Reglas con identificador (`ALC-…`), agentes con instrucciones probadas, defensa contra órdenes escondidas en el texto | Un motor de reglas completo: las reglas son **de demostración** |
 | Verificador público que falla cerrado: si la red no responde, no dice "verificado" | Usuarios reales ni demanda comprobada |
-| 408 pruebas automáticas e integración continua; cobertura medida de la lógica: 80,6 % de las líneas ([detalle](docs/evidencia/COBERTURA.md)) | Firma probada desde un celular real |
+| 412 pruebas automáticas e integración continua en GitHub Actions; cobertura medida de la lógica: 80,6 % de las líneas ([detalle](docs/evidencia/COBERTURA.md)) | Firma probada desde un celular real |
 
 ## Lo que aprendimos
 - Hablamos con roles de distribuidoras: el dolor de los remitos mal cargados existe, pero fue **interés declarado, no una validación**.

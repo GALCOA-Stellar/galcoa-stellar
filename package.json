@@ -23,17 +23,15 @@
     "extension:demo": "node scripts/servir-demo-extension.mjs"
   },
   "dependencies": {
-    "@cosmosapp/pay_sdk": "^2.4.0",
+    "@creit.tech/stellar-wallets-kit": "^2.8.0",
     "@react-pdf/renderer": "^4.9.0",
-    "@reown/appkit": "^1.8.24",
     "@stellar/stellar-sdk": "^17.4.0",
-    "@stellar/varial-sdk": "^7.0.0",
     "@vercel/speed-insights": "^2.1.0",
-    "@walletconnect/universal-provider": "^2.26.0",
     "next": "^16.4.5",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.6",
