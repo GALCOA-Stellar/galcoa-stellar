@@ -99,7 +99,7 @@ docs/        product, architecture, ADRs, evidence (see docs/README.md)
 - **Testnet prototype:** no real money, no mainnet and no external audit of the contracts.
 - It does not prove goods physically exist: it checks coherence, source, who loaded the data and that what was declared did not change.
 - The service account is a single key in the current deployment; multi-signature and rotation are tested only with throwaway accounts.
-- Contracts have no upgrade path: a fix is a new deployment. Testnet resets (next: 16/12/2026) and these IDs may stop existing.
+- Contracts have no upgrade path: a fix is a new deployment. Testnet resets (periodically, announced in advance) and these IDs may stop existing.
 - Rules are demonstration rules and the AI agents run on third-party providers: do not load real or personal data.
 - No real users or proven demand: 3 interviews are stated interest, not validation.
 

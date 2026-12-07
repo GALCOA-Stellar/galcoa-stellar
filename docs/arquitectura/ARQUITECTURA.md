@@ -153,7 +153,7 @@ Dicho con honestidad, para no prometer de más:
 - **Servidor sin estado.** La lista de firmas ya usadas y el límite de pedidos viven en la memoria de cada instancia. La protección contra reutilización de una firma es de **mejor esfuerzo**: un reinicio o varias instancias pueden olvidarla. Lo que sí frena la reutilización siempre: el mensaje vence a los 5 minutos y nombra un lote y una cuenta concretos.
 - **Una firma prueba una cuenta, no una persona.** Por eso existe la lista de cuentas autorizadas; no hay identidad real de usuarios.
 - **Cuatro ojos incompleto.** Hoy la regla `ALC-ATR-01` solo comprueba que `cargadoPor` y `confirmadoPor` sean identificadores **distintos**. La regla de cuatro ojos completa (identidad real, quién carga no puede aprobar, firma electrónica con motivo y registro de auditoría) **no está implementada**.
-- **La testnet se reinicia el 16/12/2026** y borra todo. Por eso cada comprobante guarda la red y la prueba (sobre firmado y hora del ledger), y el archivo del lote debe guardarse por fuera de la red. Aun así, los ejemplos con transacciones reales se perderán.
+- **La testnet se reinicia cada tanto** y borra todo. Por eso cada comprobante guarda la red y la prueba (sobre firmado y hora del ledger), y el archivo del lote debe guardarse por fuera de la red. Aun así, los ejemplos con transacciones reales se perderán.
 - **Una transacción por vez por cuenta selladora.** El número de secuencia obliga a un reintento si dos pedidos chocan; para más volumen habría que serializar.
 - **Horizon es un respaldo** y su documentación lo marca en mantenimiento; puede dejar de responder.
 - **Las reglas son de demostración** (7 reglas, `reglas-demo-0.2`). No hay fuente externa que confirme el dato: se acepta lo declarado.

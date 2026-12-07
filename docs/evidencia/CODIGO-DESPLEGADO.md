@@ -9,4 +9,4 @@ Comprobado el 09/11/2026 (custodia con `scripts/comprobar-wasm.mjs` contra el WA
 
 **Cómo repetirlo:** compilá los dos contratos y corré `node scripts/comprobar-wasm.mjs contracts/registro-lotes/target/wasm32v1-none/release/registro_lotes.wasm contracts/escrow-entrega/target/wasm32v1-none/release/escrow_entrega.wasm`. El script lee los identificadores de `src/lib/config/contratos.ts` y la huella desplegada directamente del RPC de Testnet.
 
-**Límites:** prueba que el binario en la red sale de este código con esta versión de la herramienta; no prueba que el código sea correcto ni seguro (no hay auditoría externa). Si se cambia un contrato y no se redespliega, el paso de CI deja de coincidir a propósito. La Testnet se reinicia periódicamente (próxima: 16/12/2026).
+**Límites:** prueba que el binario en la red sale de este código con esta versión de la herramienta; no prueba que el código sea correcto ni seguro (no hay auditoría externa). Si se cambia un contrato y no se redespliega, el paso de CI deja de coincidir a propósito. La Testnet se reinicia periódicamente (cada tanto, con aviso previo).

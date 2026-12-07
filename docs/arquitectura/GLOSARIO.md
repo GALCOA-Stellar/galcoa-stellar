@@ -41,7 +41,7 @@ Actualizado: 05/11/2026. Términos de negocio y técnicos, explicados simple. Or
 
 **SHA-256.** Función de hash que produce 32 bytes (64 caracteres hexadecimales). Es la base de todas las huellas del proyecto.
 
-**Testnet.** Red de pruebas de Stellar: funciona igual que la real pero con fondos sin valor. Se **reinicia periódicamente y borra todo** (próxima: 16/12/2026). Este proyecto usa solo testnet.
+**Testnet.** Red de pruebas de Stellar: funciona igual que la real pero con fondos sin valor. Se **reinicia periódicamente y borra todo** (con aviso previo). Este proyecto usa solo testnet.
 
 **Trustline.** Autorización para que una cuenta tenga un activo emitido por otro (por ejemplo, una moneda estable). **No aplica**: el prototipo solo mueve el activo nativo (XLM de prueba) en un pago mínimo a la propia cuenta.
 

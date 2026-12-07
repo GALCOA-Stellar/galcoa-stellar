@@ -30,7 +30,7 @@ Un prototipo que **verifica los datos de entregas entre empresas antes de anclar
 | `stellar.toml` con las cuentas oficiales | **[propuesta]** |
 | Pago por consulta (x402) | **[propuesta]**, opcional; demanda sin confirmar |
 | Pagos condicionados, dinero real, mainnet | **[propuesta]** a largo plazo; consulta legal obligatoria antes |
-**Evidencia pública en testnet** (se pierde en el reinicio del 16/12/2026; guardar capturas): lote de 7 documentos en una sola transacción, comisión cobrada **0,00001 XLM**, ledger 5566469 — https://stellar.expert/explorer/testnet/tx/0c30765b3228b9cf33b8ee467555dd4c1dd05fdd27ae452aeb8d084589bf8b65
+**Evidencia pública en testnet** (se pierde en el próximo reinicio de la testnet; guardar capturas): lote de 7 documentos en una sola transacción, comisión cobrada **0,00001 XLM**, ledger 5566469 — https://stellar.expert/explorer/testnet/tx/0c30765b3228b9cf33b8ee467555dd4c1dd05fdd27ae452aeb8d084589bf8b65
 
 ## 3. Las reglas de demostración (por atributo ALCOA+)
 Son reglas **en código, deterministas**: la misma entrada da siempre el mismo veredicto, sin IA. Detalle y lógica GAMP 5 en `docs/producto/REQUISITOS-DE-DATO.md`.
@@ -59,7 +59,7 @@ Ver `README.md` y `SECURITY.md` (lenguaje, seguridad, solo testnet, secretos en 
 1. Sello en el memo — hecho. 2. Lotes con comprobantes — hecho. 3. Verificador público dedicado. 4. Despliegue en Vercel. 5. Motor de reglas completo y selector de redes en el producto principal. 6. `stellar.toml` con las cuentas oficiales. 7. x402 (opcional). 8. Anclas y USDC para dinero local: primero solo el flujo SEP-24/SEP-10 contra un anchor de pruebas; dinero real después, con consulta legal (ver [`RUTA-A-MAINNET.md`](RUTA-A-MAINNET.md)). 9. Contrato Soroban como registro de lotes, solo si hace falta lógica en la red. 10. Pagos condicionados: solo tras consulta legal.
 
 ## 8. Datos de Stellar verificados
-Comisión mínima 100 stroops = 0,00001 XLM por operación [doc, y medido en la transacción de prueba]. Reserva base 0,5 XLM [doc]. Bloque cada ~5 s [comunidad]. Memo hash = 32 bytes [probado]. Testnet se reinicia el 16/12/2026. Project Thruput es vista previa sin fecha de red principal [doc].
+Comisión mínima 100 stroops = 0,00001 XLM por operación [doc, y medido en la transacción de prueba]. Reserva base 0,5 XLM [doc]. Bloque cada ~5 s [comunidad]. Memo hash = 32 bytes [probado]. La testnet se reinicia cada tanto, con aviso previo [doc]. Project Thruput es vista previa sin fecha de red principal [doc].
 
 ## 9. Riesgos y límites
 - Testnet se reinicia: nada de datos de largo plazo; los comprobantes guardan la red.

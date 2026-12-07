@@ -1,7 +1,7 @@
 # ADR 0006: Prueba guardada y archivo del lote para sobrevivir al historial de la red
 
 ## Contexto
-El Stellar RPC guarda solo unos 7 días de historial; Horizon conserva más, pero figura en mantenimiento en la documentación; y la testnet se reinicia (próxima: 16/12/2026) y borra todo. Un comprobante que dependa únicamente de consultar la red deja de poder verificarse.
+El Stellar RPC guarda solo unos 7 días de historial; Horizon conserva más, pero figura en mantenimiento en la documentación; y la testnet se reinicia (cada tanto, con aviso previo) y borra todo. Un comprobante que dependa únicamente de consultar la red deja de poder verificarse.
 
 ## Decisión
 - Al sellar, `enviarMemo` guarda en el comprobante una **prueba** (`Prueba`): número de ledger, hora de cierre del ledger, el **sobre firmado de la transacción (XDR)** y el resultado (XDR). Es opcional y queda fuera de la huella del documento.

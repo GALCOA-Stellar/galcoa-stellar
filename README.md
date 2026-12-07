@@ -99,7 +99,7 @@ docs/        producto, arquitectura, ADR, evidencia (ver docs/README.md)
 - **Prototipo en Testnet:** sin dinero real, sin red principal y sin auditoría externa de los contratos.
 - No prueba que la mercadería exista: verifica coherencia, fuente, quién cargó y que lo declarado no cambió.
 - La cuenta del servicio es una sola clave en el despliegue actual; la multifirma y la rotación están probadas solo con cuentas descartables.
-- Los contratos no tienen ruta de actualización: ante un error se despliega uno nuevo. La Testnet se reinicia (próxima: 16/12/2026) y estos identificadores pueden dejar de existir.
+- Los contratos no tienen ruta de actualización: ante un error se despliega uno nuevo. La Testnet se reinicia (cada tanto, con aviso previo) y estos identificadores pueden dejar de existir.
 - Las reglas son de demostración y los agentes de IA corren en proveedores externos: no cargar datos reales ni personales.
 - Sin usuarios reales ni demanda comprobada: 3 entrevistas son interés declarado, no validación.
 

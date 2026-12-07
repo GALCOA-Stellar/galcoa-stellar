@@ -39,7 +39,7 @@ Las distribuidoras pymes registran entregas en papel o chat. Las diferencias de 
 | Cuenta autorizada | Cuenta de Stellar incluida en la lista del servidor para confirmar sellos. |
 | ALCOA+ | Atributos de integridad de datos (atribuible, legible, contemporáneo, original, exacto, +completo, consistente, perdurable, disponible, trazable). |
 | GAMP 5 | Guía para diseñar sistemas computarizados de modo que se puedan validar. |
-| Testnet | Red de prueba de Stellar, sin dinero real; se reinicia (próxima: 16/12/2026). |
+| Testnet | Red de prueba de Stellar, sin dinero real; se reinicia (cada tanto, con aviso previo). |
 
 ## 3. Necesidades de negocio
 
@@ -201,7 +201,7 @@ flowchart LR
 | RNF-04 | Seguridad | Las rutas deberán tener límite de pedidos por IP (mejor esfuerzo en servidor sin estado), cuerpo acotado (100 000 caracteres), rechazo de pedidos de otro sitio, exigencia de JSON, cabeceras de seguridad y errores con mensajes controlados, sin detalles internos. |
 | RNF-05 | Trazabilidad | Cada comprobante deberá guardar los IDs de reglas y la versión de reglas; todo cambio de reglas cambia la versión. |
 | RNF-06 | Rendimiento | La confirmación en Stellar tarda unos 10 s; la función de sellado admite hasta 60 s, la de verificación 30 s. |
-| RNF-07 | Disponibilidad | Ante el reinicio de la testnet (16/12/2026) los comprobantes deberán guardar la red y la prueba guardada, y las pruebas deberán poder repetirse. |
+| RNF-07 | Disponibilidad | Ante un reinicio de la testnet los comprobantes deberán guardar la red y la prueba guardada, y las pruebas deberán poder repetirse. |
 | RNF-08 | Mantenibilidad | El proyecto deberá tener pruebas automáticas, tipos, guía para colaboradores (`AGENTS.md`) y fuente de verdad; todo requisito nuevo lleva ID en este SRS y una prueba. |
 | RNF-09 | Usabilidad | Los mensajes deberán estar en español simple y la pantalla deberá avisar que las reglas son de demostración. |
 | RNF-10 | Lenguaje | Los documentos y la interfaz deberán decir "verificación de datos con fuente", nunca "cumple", "validado" ni "certificado"; firma electrónica, no digital; sin nombrar empresas ni casos reales ni implicar aval de la Stellar Development Foundation. |
@@ -259,7 +259,7 @@ Pruebas en `tests/nucleo.test.ts`.
 - El límite de pedidos y el control de firmas ya usadas son de mejor esfuerzo en un servidor sin estado.
 - Horizon figura en mantenimiento en la documentación de Stellar; se usa solo como respaldo.
 - Las reglas son de demostración (`reglas-demo-0.2`).
-- Los datos de la testnet se pierden en el reinicio del 16/12/2026.
+- Los datos de la testnet se pierden en el próximo reinicio.
 
 ## 6. Estado y entregables
 
