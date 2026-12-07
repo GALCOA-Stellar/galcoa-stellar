@@ -1,4 +1,4 @@
-// Batería de intrusión: ataques reales contra la app compilada y corriendo (idea tomada de evals/intrusion de arm-whatsapp).
+// Batería de intrusión: ataques reales contra la app compilada y corriendo.
 // Levanta `next start` con datos inventados y cuentas descartables, ataca, y falla (código 1) si algún ataque pasa.
 // Uso: npm run build && npm run intrusion
 import { Keypair } from "@stellar/stellar-sdk";

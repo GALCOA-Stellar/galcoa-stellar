@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 
 /**
- * Codificación v2 de los datos que se hashean (idea tomada de la especificación de compromisos de Lafiya, MIT):
+ * Codificación v2 de los datos que se hashean:
  *  - el ORDEN de los campos lo fija el esquema, nunca se ordena en tiempo de ejecución;
  *  - cada valor lleva una marca de tipo, así "ausente" no se confunde con un texto vacío;
  *  - el texto se normaliza a NFC (dos textos que se ven iguales dan los mismos bytes);

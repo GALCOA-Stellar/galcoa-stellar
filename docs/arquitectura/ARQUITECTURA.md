@@ -1,6 +1,6 @@
 # Arquitectura de GALCOA+ en Stellar
 
-Actualizado: 05/11/2026. Este documento describe lo que el código **hace hoy**. Si algo lo contradice, gana [`docs/producto/FUENTE-DE-VERDAD.md`](../producto/FUENTE-DE-VERDAD.md). Requisitos con ID en [`docs/producto/SRS.md`](../producto/SRS.md), alcance en [`docs/producto/MVP.md`](../producto/MVP.md), guía de la red en [la documentación oficial de Stellar](../investigacion/GUIA-STELLAR.md). Términos en el [glosario](GLOSARIO.md) y decisiones en los [ADR](../adr/README.md).
+Actualizado: 05/11/2026. Este documento describe lo que el código **hace hoy**. Si algo lo contradice, gana [`docs/producto/FUENTE-DE-VERDAD.md`](../producto/FUENTE-DE-VERDAD.md). Requisitos con ID en [`docs/producto/SRS.md`](../producto/SRS.md), alcance en [`docs/producto/MVP.md`](../producto/MVP.md), guía de la red en [la documentación oficial de Stellar](https://developers.stellar.org/docs). Términos en el [glosario](GLOSARIO.md) y decisiones en los [ADR](../adr/README.md).
 
 > **Estado real:** es un **prototipo de demostración** en **Stellar testnet** (red de pruebas, sin dinero real). Las siete reglas son de demostración, no el motor completo. Nada de esto implica aval de la Stellar Development Foundation.
 

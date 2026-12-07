@@ -34,16 +34,7 @@ Distribuidoras pymes del NEA argentino que entregan mercadería a comercios y de
 7. El comprobante se verifica sin red con su prueba guardada; con otro memo u otro hash de transacción se rechaza.
 8. `npm test` (40 pruebas), `npm run typecheck` y `npm run build` pasan.
 
-## Demo de 3 minutos
-1. (0:00) Abrir la app y explicar en una frase: se verifica antes de anclar; solo una huella va a la red.
-2. (0:20) Cargar un lote de ejemplo con verdes, amarillos y rojos.
-3. (0:50) Mostrar la vista previa "qué se sella": los rojos quedan afuera, con la regla que falló.
-4. (1:20) Conectar la billetera de una cuenta autorizada y firmar electrónicamente el lote.
-5. (1:50) Mostrar la transacción en el explorador de testnet: una sola, con la huella de 32 bytes y comisión de 0,00001 XLM.
-6. (2:15) Descargar el archivo del lote y verificar un comprobante: verifica.
-7. (2:40) Alterar un dato del comprobante y verificar de nuevo: no verifica. Cierre: la IA no decide; deciden las reglas y una persona.
-
-## Medidas de éxito del sprint de 30 días (del SOW borrador)
+## Medidas de éxito de la próxima etapa (plan, no hecho)
 | Entregable | Medida de éxito |
 |---|---|
 | Aplicación pública con acceso protegido y límites | Funciona con 20 documentos de ejemplo sin errores |
@@ -52,5 +43,3 @@ Distribuidoras pymes del NEA argentino que entregan mercadería a comercios y de
 | Piloto con 1–2 distribuidoras | 50 entregas o más procesadas; % de rojas, amarillas y verdes; tiempo de carga |
 | `stellar.toml` y especificación abierta del comprobante | Documento público versionado |
 | Informe de cierre | Entrevistas, cambios realizados y decisión de seguir |
-
-Las partes marcadas **[COMPLETAR]** del SOW (tracción, equipo, monto) las aporta el equipo; no se inventan.

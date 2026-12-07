@@ -2,9 +2,9 @@
 
 Actualizado: 05/11/2026. **Si algo de otro documento contradice a este, gana este.** Etiquetas: **[probado]** ejecutado y visto en esta sesión; **[doc]** leído en documentación oficial de Stellar; **[comunidad]** dicho por la comunidad, sin confirmar; **[propuesta]** diseñado, todavía no construido.
 
-## 0. Enfoque (decidido por el equipo el 07/11/2026)
+## 0. Enfoque (decidido el 07/11/2026)
 **GALCOA es una capa de verificación de datos para quienes construyen en Stellar.** El centro del producto es la ingeniería de la información: reglas en código que deciden, agentes de IA con instrucciones (prompts) probadas que solo pueden proponer o frenar, defensa contra órdenes escondidas en el texto, chequeos cruzados en código, evaluación con casos de respuesta conocida y comprobantes que cualquiera verifica sin confiar en nosotros.
-- **Cliente principal: desarrolladores y equipos que construyen o van a construir en Stellar** y necesitan que los datos que anclan o que disparan pagos hayan sido verificados antes. **[propuesta]** Todavía no hablamos con desarrolladores para confirmarlo: es una hipótesis a validar (ver el plan del sprint). No se afirma demanda.
+- **Cliente principal: desarrolladores y equipos que construyen o van a construir en Stellar** y necesitan que los datos que anclan o que disparan pagos hayan sido verificados antes. **[propuesta]** Todavía no hablamos con desarrolladores para confirmarlo: es una hipótesis a validar. No se afirma demanda.
 - **Primer caso de uso y piloto: entregas de distribuidoras** (remitos). Es el ejemplo real sobre el que se probaron las reglas y las entrevistas hechas; no es el cliente principal.
 - Lo que se entrega a un desarrollador: motor de reglas con identificadores (`ALC-…`), agentes con su harness (instrucciones y skills portables en Markdown), detector de inyección, evaluador de agentes, paquete público `galcoa-comprobante` y guía de integración.
 - El resto de este documento describe el prototipo vigente; sigue siendo válido.
@@ -24,7 +24,7 @@ Un prototipo que **verifica los datos de entregas entre empresas antes de anclar
 | Pantalla web (sellar y verificar) | **[probado]** en local |
 | Verificación de comprobantes viejos: el RPC guarda ~7 días, se usa Horizon como respaldo | **[probado]** que el RPC pierde las transacciones viejas y que Horizon las conserva; el respaldo tiene prueba unitaria |
 | Código de acceso para sellar, límites y CI | **[probado]** en pruebas |
-| SRS, requisitos de dato, tablero, one-pager solo Stellar | **[hecho]** (`docs/`) |
+| SRS y requisitos de dato | **[hecho]** (`docs/producto/`) |
 | Despliegue en Vercel | **[propuesta]** |
 | Motor de reglas completo de GALCOA | **[propuesta]** (hoy hay 3 reglas de demostración) |
 | `stellar.toml` con las cuentas oficiales | **[propuesta]** |
@@ -56,7 +56,7 @@ Versión de reglas: `reglas-demo-0.2`; cada comprobante guarda los IDs y la vers
 Ver `README.md` y `SECURITY.md` (lenguaje, seguridad, solo testnet, secretos en variables de entorno).
 
 ## 7. Hoja de ruta (de menor a mayor esfuerzo)
-1. Sello en el memo — hecho. 2. Lotes con comprobantes — hecho. 3. Verificador público dedicado. 4. Despliegue en Vercel. 5. Motor de reglas completo y selector de redes en el producto principal (sprint). 6. `stellar.toml` con las cuentas oficiales. 7. x402 (opcional). 8. Anclas y USDC para dinero local: en el sprint solo el flujo SEP-24/SEP-10 contra un anchor de pruebas (D6); dinero real después, con consulta legal (ver `HOJA-DE-RUTA-POST-CIERRE.md`). 9. Contrato Soroban como registro de lotes, solo si hace falta lógica en la red. 10. Pagos condicionados: solo tras consulta legal.
+1. Sello en el memo — hecho. 2. Lotes con comprobantes — hecho. 3. Verificador público dedicado. 4. Despliegue en Vercel. 5. Motor de reglas completo y selector de redes en el producto principal. 6. `stellar.toml` con las cuentas oficiales. 7. x402 (opcional). 8. Anclas y USDC para dinero local: primero solo el flujo SEP-24/SEP-10 contra un anchor de pruebas; dinero real después, con consulta legal (ver [`RUTA-A-MAINNET.md`](RUTA-A-MAINNET.md)). 9. Contrato Soroban como registro de lotes, solo si hace falta lógica en la red. 10. Pagos condicionados: solo tras consulta legal.
 
 ## 8. Datos de Stellar verificados
 Comisión mínima 100 stroops = 0,00001 XLM por operación [doc, y medido en la transacción de prueba]. Reserva base 0,5 XLM [doc]. Bloque cada ~5 s [comunidad]. Memo hash = 32 bytes [probado]. Testnet se reinicia el 16/12/2026. Project Thruput es vista previa sin fecha de red principal [doc].

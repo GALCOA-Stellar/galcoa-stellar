@@ -1,6 +1,6 @@
 # Extensión de navegador de GALCOA+ — esqueleto en construcción
 
-**Estado honesto:** esto es un **esqueleto**, no la extensión terminada. La extensión completa es lo que se propone construir en el sprint de 30 días. Hoy hace una sola cosa: en una página de `localhost` que tenga un formulario con campos de una entrega, marca cada campo en verde, amarillo o rojo usando el mismo motor de reglas de la app (`src/lib/dominio/rules.ts`, versión `reglas-demo-0.2`, de demostración).
+**Estado honesto:** esto es un **esqueleto**, no la extensión terminada. La extensión completa es trabajo futuro. Hoy hace una sola cosa: en una página de `localhost` que tenga un formulario con campos de una entrega, marca cada campo en verde, amarillo o rojo usando el mismo motor de reglas de la app (`src/lib/dominio/rules.ts`, versión `reglas-demo-0.2`, de demostración).
 
 ## Qué hace y qué no
 - Hace: lee los valores escritos en el formulario, los evalúa con las reglas en código y pinta el borde de cada campo; el motivo aparece al dejar el mouse encima.
@@ -17,6 +17,6 @@ En Chrome: `chrome://extensions` → activar "Modo de desarrollador" → "Cargar
 
 **Qué se probó y qué no:** la lógica de los estados tiene pruebas automáticas, y el archivo armado se probó inyectándolo en la página de demostración con Chrome (los campos cambian de rojo y amarillo a verde al corregir). **No se probó la instalación como extensión en Chrome**: las versiones actuales de Chrome no dejan cargarla por línea de comandos, así que hay que cargarla a mano como se explica arriba y confirmar que funciona.
 
-## Decisiones pendientes del equipo
+## Decisiones pendientes
 - Ampliar `matches` más allá de `localhost` (hoy está limitado a propósito).
 - Cómo se define qué campos revisa cada proyecto (hoy están fijos los de una entrega).

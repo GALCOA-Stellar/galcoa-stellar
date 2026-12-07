@@ -13,7 +13,7 @@ const modeloCorto = (m: string) => { const [p, ...r] = m.split(","); return r.le
 type Registrado = { vistas: Vista[]; hallazgos: Hallazgo[] | null; independientes: boolean; modelos: { registrador: string; verificador: string }; datos: string; marca: string; error?: string };
 type Confirmado = { vistas: Vista[]; documentos: unknown[]; error?: string };
 
-const PERSONAS = ["ana", "luis", "gaston", "maria"];
+const PERSONAS = ["ana", "luis", "pedro", "maria"];
 const ETIQUETA: Record<Veredicto, { icono: string; texto: string }> = {
   verde: { icono: "✔", texto: "Verificado" },
   amarillo: { icono: "●", texto: "Declarado" },

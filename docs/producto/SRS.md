@@ -16,7 +16,7 @@ Aplicación web (prototipo) que recibe documentos de entrega entre empresas, los
 2. Reducir transacciones: un lote de hasta 50 documentos en una sola transacción.
 3. Dar a cada documento un comprobante que se verifica solo.
 4. Dejar registrado qué cuenta confirmó cada sello.
-5. Servir de base para integrar Stellar en GALCOA (sprint de 30 días).
+5. Servir de base para integrar Stellar en GALCOA.
 
 ## 2. Información del dominio del problema
 
@@ -167,7 +167,7 @@ flowchart LR
 - RF-28 Si la red no tiene la transacción, el sistema deberá verificar contra la prueba guardada (el sobre firmado tiene el hash de transacción del comprobante y su memo es la huella esperada) y deberá aclarar que eso no confirma que la red la haya incluido.
 - RF-29 El sistema deberá armar un archivo del lote (`galcoa.stellar.archivo.v1`) con el sellado, la cuenta firmante y todos los comprobantes, descargable desde la pantalla.
 
-**Módulo Confirmación por terceros (ronda)** *(patrón portado del proyecto anterior del equipo; la confirmación simple del comercio sigue igual)*
+**Módulo Confirmación por terceros (ronda)** *(la confirmación simple del comercio sigue igual)*
 - RF-30 El sistema deberá permitir crear una ronda de confirmación sobre un documento congelado, con un enlace privado por participante: proveedor y comprador obligatorios, transportista opcional. Prueba: `tests/ronda.test.ts`.
 - RF-31 Cada enlace deberá ser un token de 32 bytes al azar (43 caracteres); en el almacén solo deberá guardarse su hash, y el enlace en claro deberá entregarse una única vez a quien crea la ronda.
 - RF-32 Leer un enlace nunca deberá consumirlo; un enlace mal formado, inexistente o anulado deberá dar la misma respuesta. El participante solo deberá ver los datos públicos de la entrega.
@@ -175,7 +175,7 @@ flowchart LR
 - RF-34 El estado de la ronda deberá ser `completa` solo si todos confirmaron el mismo documento y nadie lo rechazó; un rechazo deberá dejarla `rechazada`. La distribuidora deberá poder anular o reemitir el enlace de quien no respondió, nunca el de quien ya respondió. Las rondas y sus invitaciones deberán borrarse 30 días después de vencer.
 - RF-35 El texto no deberá decir que la ronda "certifica" ni "valida": prueba que quien tenía cada enlace declaró lo que recibió, no quién es esa persona.
 
-**Módulo Robustez de la verificación y de los agentes** *(patrones portados del proyecto anterior del equipo)*
+**Módulo Robustez de la verificación y de los agentes**
 - RF-36 El verificador público no deberá mostrar "todavía no figura en la red" cuando no pudo consultarla: solo un 404 prueba ausencia; una caída o un tiempo agotado deberá informarse como "no pudimos consultar la red". Prueba: `tests/ausencia-vs-caida.test.ts`.
 - RF-37 El mensaje de la persona que se envía a los modelos deberá ir entre marcas con un código aleatorio por llamada, y los prompts deberán indicar que ese contenido es un dato y no una orden. Prueba: `tests/fuentes.test.ts`.
 - RF-38 Si el texto de la persona parece dar órdenes a la IA (ignorar reglas, no reportar nada, aprobar sin controlar, hacerse pasar por el sistema), el sistema deberá retener cada entrega propuesta con un hallazgo crítico `ALC-INY-01`, decidido en código y sin depender de ningún modelo. Prueba: `tests/inyeccion.test.ts`.
@@ -202,7 +202,7 @@ flowchart LR
 | RNF-05 | Trazabilidad | Cada comprobante deberá guardar los IDs de reglas y la versión de reglas; todo cambio de reglas cambia la versión. |
 | RNF-06 | Rendimiento | La confirmación en Stellar tarda unos 10 s; la función de sellado admite hasta 60 s, la de verificación 30 s. |
 | RNF-07 | Disponibilidad | Ante el reinicio de la testnet (16/12/2026) los comprobantes deberán guardar la red y la prueba guardada, y las pruebas deberán poder repetirse. |
-| RNF-08 | Mantenibilidad | El proyecto deberá tener pruebas automáticas, tipos, `CLAUDE.md` y fuente de verdad; todo requisito nuevo lleva ID en este SRS y una prueba. |
+| RNF-08 | Mantenibilidad | El proyecto deberá tener pruebas automáticas, tipos, guía para colaboradores (`AGENTS.md`) y fuente de verdad; todo requisito nuevo lleva ID en este SRS y una prueba. |
 | RNF-09 | Usabilidad | Los mensajes deberán estar en español simple y la pantalla deberá avisar que las reglas son de demostración. |
 | RNF-10 | Lenguaje | Los documentos y la interfaz deberán decir "verificación de datos con fuente", nunca "cumple", "validado" ni "certificado"; firma electrónica, no digital; sin nombrar empresas ni casos reales ni implicar aval de la Stellar Development Foundation. |
 | RNF-11 | Integridad | La serialización para calcular huellas deberá ser canónica (misma entrada, misma huella). |

@@ -38,7 +38,7 @@ describe("historial por persona", () => {
     const { listarOperacionesDe } = await import("../src/lib/datos/historial");
     const base = { txHash: "t", ledger: 1, memo: "m".repeat(64), cantidadHojas: 1, modo: "2de2" as const, archivo: {} };
     await registrarOperacion({ ...base, memo: "a".repeat(64), firmadoPor: ["GAAA", "GBBB"], personas: ["ana", "luis"] });
-    await registrarOperacion({ ...base, memo: "b".repeat(64), firmadoPor: ["GCCC", "GDDD"], personas: ["maria", "gaston"] });
+    await registrarOperacion({ ...base, memo: "b".repeat(64), firmadoPor: ["GCCC", "GDDD"], personas: ["maria", "pedro"] });
     const deAna = await listarOperacionesDe({ cuenta: "GAAA", identidad: "ana" });
     expect(deAna.some((o) => o.memo === "a".repeat(64))).toBe(true);
     expect(deAna.some((o) => o.memo === "b".repeat(64))).toBe(false);

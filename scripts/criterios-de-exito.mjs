@@ -1,4 +1,4 @@
-// Guion de los criterios de éxito del sprint, en TESTNET, con cuentas y assets descartables (sin dinero real).
+// Guion de los criterios de éxito, en TESTNET, con cuentas y assets descartables (sin dinero real).
 //   1. Registrar N lotes (por defecto 12) en el contrato de registro.
 //   2. Emitir los comprobantes (v2) de cada lote.
 //   3. Que un TERCERO (solo el paquete independiente + un nodo público de la red, sin el servidor de GALCOA) verifique al menos 3.

@@ -1,6 +1,6 @@
 # galcoa-comprobante
 
-Arma y verifica lotes de comprobantes con árbol de Merkle, en el formato `galcoa.stellar.comprobante.v2` (y verifica también los v1 ya emitidos). Sin dependencias (solo `node:crypto`), licencia MIT. Especificación completa: [`docs/arquitectura/ESPECIFICACION-COMPROBANTE.md`](../../docs/arquitectura/ESPECIFICACION-COMPROBANTE.md).
+Arma y verifica lotes de comprobantes con árbol de Merkle, en el formato `galcoa.stellar.comprobante.v2` (y verifica también los v1 ya emitidos). Sin dependencias (solo `node:crypto`), licencia MIT. Especificación completa: [`docs/arquitectura/ESPECIFICACION-COMPROBANTE-V2.md`](../../docs/arquitectura/ESPECIFICACION-COMPROBANTE-V2.md).
 
 ```js
 import { armarLote, verificarComprobante, coincideConMemo } from "galcoa-comprobante";

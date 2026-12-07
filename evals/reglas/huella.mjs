@@ -1,4 +1,4 @@
-// Huella del examen de las reglas (idea tomada del evaluador de arm-whatsapp): una nota solo se puede comparar con otra
+// Huella del examen de las reglas: una nota solo se puede comparar con otra
 // si el examen es el mismo. Se calcula un hash de las reglas y de los casos; una persona lo aprueba con un motivo y queda
 // guardado en huella-aprobada.json. Si cualquiera de los dos cambia, el examen se niega a pasar hasta una nueva aprobación.
 // Así una nota mejor no puede salir de reglas más blandas o de casos más fáciles sin que quede escrito quién y por qué.

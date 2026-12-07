@@ -1,6 +1,6 @@
 # Glosario
 
-Actualizado: 05/11/2026. Términos de negocio y técnicos, explicados simple. Orden alfabético. Los términos del dominio del proyecto están en [`GLOSSARY.md`](../../GLOSSARY.md). Ver también la [arquitectura](ARQUITECTURA.md) y [`docs/producto/FUENTE-DE-VERDAD.md`](../producto/FUENTE-DE-VERDAD.md).
+Actualizado: 05/11/2026. Términos de negocio y técnicos, explicados simple. Orden alfabético. Ver también la [arquitectura](ARQUITECTURA.md) y [`docs/producto/FUENTE-DE-VERDAD.md`](../producto/FUENTE-DE-VERDAD.md).
 
 **Amarillo.** Veredicto de un documento que no tiene fallas críticas pero sí una advertencia (por ejemplo, carga tardía o falta la huella del original). Se incluye en el lote **marcado como declarado**. Ver *veredicto*.
 

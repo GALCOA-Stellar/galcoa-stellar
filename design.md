@@ -22,7 +22,7 @@ Guía corta para quien toque la interfaz (persona o herramienta de IA). Los valo
 | Verde de marca | `--brand-green` | `#176a57` |
 | Verde / amarillo / rojo de veredicto | `--ok` / `--warn` / `--bad` | `#5fd0a8` / `#ffda47` / `#ffb3ad` |
 
-El **tema claro** (`data-tema="claro"`) redefine las mismas variables; la franja de marca queda azul noche en ambos. Los contrastes de texto y de los tres estados se revisan con `docs/auditoria/`.
+El **tema claro** (`data-tema="claro"`) redefine las mismas variables; la franja de marca queda azul noche en ambos. Los contrastes de texto y de los tres estados deben cumplir WCAG AA.
 
 ## Tipografía y forma
 - **Manrope** para texto, **IBM Plex Mono** para huellas, remitos, IDs de regla y pasos (`var(--mono)`). Autoalojadas en `public/fonts` con su licencia OFL.
@@ -40,8 +40,8 @@ Verde, amarillo y rojo llevan siempre **una palabra** (`verificado`, `declarado`
 ## Lenguaje
 - Decir **"verificación de datos con fuente"**; nunca "cumple", "está validado" ni "certificado".
 - Firma **electrónica**, no digital.
-- No nombrar empresas ni casos reales, salvo los tres entrevistados de `docs/evidencia/ENTREVISTAS-RESUMEN.md`. No usar logos ni implicar aval de la Stellar Development Foundation.
+- No nombrar empresas, personas ni casos reales (las entrevistas de `docs/evidencia/ENTREVISTAS-RESUMEN.md` están anonimizadas). No usar logos ni implicar aval de la Stellar Development Foundation.
 - Español rioplatense en la versión en español (voseo); inglés simple en la versión en inglés. Los textos viven en `src/lib/i18n/textos.ts`: cada texto nuevo se escribe en los dos idiomas.
 
 ## Marca
-Logo e ícono en `public/` y `src/app/` (`icon.png`, `apple-icon.png`, imágenes para compartir). Fuente de los diagramas y del logo: `docs/instawards/logo/`.
+Logo e ícono en `public/` y `src/app/` (`icon.png`, `apple-icon.png`, imágenes para compartir).

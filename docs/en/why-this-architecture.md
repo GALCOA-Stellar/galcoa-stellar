@@ -36,7 +36,7 @@ GALCOA+ is a Stellar Testnet prototype that models lot validity as verifiable on
 ## Threats and assumptions (short matrix)
 | Risk | Mitigation today | Open |
 |---|---|---|
-| Same person loads and approves | Contract rejects loader = approver; rules enforce four eyes | Real identity of people (login) is sprint work |
+| Same person loads and approves | Contract rejects loader = approver; rules enforce four eyes | Real identity of people (login) is planned work |
 | AI invents or alters a value | Verifier compares with the original; rules decide; failure never marks verified | Both agents on one provider are not independent; the app says so |
 | Prompt injection in a message | Message is treated as data; output validated field by field | Not red-teamed yet |
 | Stolen service key | Daily quota per account, fee cap, testnet only | Single service account today; multi-signature planned |

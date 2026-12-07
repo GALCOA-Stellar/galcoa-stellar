@@ -1,8 +1,8 @@
-# Guía para mostrar la prueba en Stellar Lab (Testnet, 06/11/2026)
+# Cómo comprobar el estado en Stellar Lab (Testnet, 06/11/2026)
 
-Sirve de respaldo si la web falla y como segunda parte de la demo: lo que se ve en Lab sale directo de la red, no de nuestro servidor. Todo es Testnet, activos de prueba.
+Lo que se ve en Lab sale directo de la red, no de nuestro servidor: sirve para verificar sin depender de la web. Todo es Testnet, activos de prueba.
 
-## Datos para tener copiados
+## Datos
 - Registro: `CCNUNX6W7MPIPABZQOWOCBF46G4HDWQT6YW3OPKNT7ZGRA5MZKTRK5JV`
 - Custodia (nueva, con tope de plazo, sin movimientos de la evidencia): `CAQREI2NEMXVINPMJUPEPHBBNLW6HX3B4EJVXZLDSLMSTGRK6OKRUKIJ`
 - Custodia anterior (con los pagos, reembolsos y revocación de la evidencia): `CB4QPU6RRZH2QMJTV43GDPSVLJQTV4P6GERHW2KRWHGY6HLMZQEUMTPV`
@@ -15,27 +15,14 @@ Sirve de respaldo si la web falla y como segunda parte de la demo: lo que se ve 
 - `existe(lote 1)` da `true`; `existe(lote 3)` da `true`.
 - `existe(lote 2)` da `false` y `obtener(lote 2)` devuelve el estado `Revocado`, con quién revocó y el ledger de la revocación (5587833). Así se ve la diferencia entre "no vigente" y "nunca existió".
 
-## Orden de pestañas
-1. La web: `https://galcoa-stellar.vercel.app/` (portada con el estado en vivo).
-2. Lab, Contract Explorer: `https://lab.stellar.org/smart-contracts/contract-explorer` (red Testnet).
-3. Lab, `getEvents`: `https://lab.stellar.org/endpoints/rpc/get-events`.
-4. `/custodia` de la web.
-5. `docs/evidencia/EVIDENCIA-8435d44b.md` por si piden los hashes.
-
-## Paso a paso (3 minutos)
+## Paso a paso
 1. **Contract Explorer:** elegir Testnet, pegar el contrato de registro y cargar. Aparecen las funciones (`registrar`, `revocar`, `existe`, `obtener`, `renovar`, `renovar_instancia`, `servicio`).
 2. Invocar `existe` con el lote 1: responde `true`. Invocar `existe` con el lote 2: responde `false`. Son lecturas, no cuestan ni firman nada.
-3. Invocar `obtener` con el lote 2: se ve `Revocado`, el revocador y el ledger. Decir: "el lote no se borró, quedó la historia".
+3. Invocar `obtener` con el lote 2: se ve `Revocado`, el revocador y el ledger. El lote no se borró: queda la historia.
 4. **getEvents:** filtrar por el contrato de registro y empezar en un ledger reciente (desde 5596300 alcanza). Se ven `lote_registrado` y `lote_revocado`. Repetir con el contrato de custodia: `depositado`, `liberado`, `reembolsado`.
 5. Volver a la web, `/custodia`: los mismos movimientos con link a cada transacción.
 
-## Si algo falla
-- "La web puede fallar; la fuente de verdad es el contrato" y seguir en Lab.
+## Si algo no responde
 - Si `getEvents` devuelve vacío, el ledger de inicio quedó demasiado atrás o demasiado adelante: probar con 5596300. La testnet guarda unos 7 días de eventos.
 - Si Lab no carga, `/spec` de la web tiene el comando `curl` equivalente.
-
-## Frases que no hay que decir
-- Que "cumple" o "está validado".
-- Que la mercadería existe: lo que se detecta son cambios en el contenido.
-- Que el reembolso tras revocar es inmediato: llega al vencer el plazo del trato.
-- Que la verificación web no depende de nuestro servidor: la web sí pasa por él; lo independiente es el paquete más un nodo, o Lab.
+- La página web de verificación pasa por nuestro servidor; lo independiente es el paquete `galcoa-comprobante` más un nodo público, o Lab.

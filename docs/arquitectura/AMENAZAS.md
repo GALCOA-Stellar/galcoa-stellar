@@ -19,7 +19,7 @@ Borrador del 05/11/2026 para el prototipo en testnet. Cubre lo que hoy existe: r
 | T13 | Integridad de la prueba | La red pierde el historial | El archivo del lote guarda el sobre firmado y la hora del ledger | El archivo hay que conservarlo | Recordatorio de descarga |
 | T14 | Cadena de suministro | Dependencia vulnerable | `npm audit` en CI | Fijar versiones y revisar actualizaciones | Resultado semanal de la auditoría |
 
-## Plan de monitoreo mínimo (a implementar en el sprint)
+## Plan de monitoreo mínimo (planificado)
 1. **Cuenta de sellado:** vigilar con el servicio de eventos de Horizon/RPC cualquier operación que no sea el pago de sello, y cualquier cambio de firmantes o umbrales.
 2. **Firmantes:** registrar cada firma (cuenta, identidad, hora, huella) y avisar de horarios fuera de lo habitual.
 3. **Servidor:** tasa de 401/403/429, errores de red de Stellar y tiempo de confirmación.
